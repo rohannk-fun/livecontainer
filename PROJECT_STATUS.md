@@ -29,14 +29,16 @@ Out of scope: identity/device-fingerprint spoofing, referral/reward farming, eli
 - [x] Added compact project handoff file.
 - [x] Added a lightweight scope/project validation workflow.
 - [x] Add a read-only ContainerLab diagnostics screen to Settings with runtime metadata and synthetic UserDefaults/Keychain round-trip checks.
+- [x] Add ContainerBridge phase-one capability registry to Settings, documenting available, partial, and iOS-restricted integrations.
+- [ ] Implement supported host-side adapters (starting with URL/file handoff observability and local notification compatibility diagnostics).
 - [ ] Expand diagnostics into cross-container isolation tests; current checks only verify safe synthetic-data round trips.
 - [ ] Run Xcode archive/IPA workflow and inspect results.
 - [ ] Test installation using a supported signing/sideloading route.
 
 ## Build notes
 
-The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. The lightweight ContainerLab validation workflow passed. The SwiftUI diagnostics change has been pushed, but its Xcode archive/build has not yet been verified.
+The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. The lightweight ContainerLab validation workflow passed. ContainerLab diagnostics and the ContainerBridge capability registry have been pushed. Xcode archive/build verification is still pending; do not describe the IPA as tested or installable.
 
 ## Context handoff
 
-Read this file and `ContainerLab/README.md` first. Keep future updates short: report only the latest commit, current task, blockers, and next action. Avoid reposting repository history or full source files unless debugging requires them.
+Read this file and `ContainerLab/README.md` first. ContainerBridge phase 1 is a capability registry, not a working guest API proxy. Keep future updates short: report only the latest commit, current task, blockers, and next action. Avoid reposting repository history or full source files unless debugging requires them.
