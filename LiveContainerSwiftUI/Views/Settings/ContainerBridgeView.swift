@@ -10,7 +10,7 @@
 import SwiftUI
 import UIKit
 
-private enum ContainerBridgeStatus {
+private enum ContainerBridgeStatus: Equatable {
     case available
     case partial
     case restricted
@@ -106,13 +106,21 @@ private enum ContainerBridge {
     ]
 }
 
-struct ContainerBridgeView: View {
-    private let groups: [(String, [ContainerBridgeCapability])] = [
-        ("Available through LiveContainer", ContainerBridge.capabilities.filter { $0.status == .available }),
-        ("Partially supported", ContainerBridge.capabilities.filter { $0.status == .partial }),
-        ("Restricted by iOS", ContainerBridge.capabilities.filter { $0.status == .restricted })
-    ]
+private struct ContainerBridgeSection: Identifiable {
+    let title: String
+    let capabilities: [ContainerBridgeCapability]
+    var id: String { title }
 
+    static var all: [ContainerBridgeSection] {
+        [
+            .init(title: "Available through LiveContainer", capabilities: ContainerBridge.capabilities.filter { $0.status == .available }),
+            .init(title: "Partially supported", capabilities: ContainerBridge.capabilities.filter { $0.status == .partial }),
+            .init(title: "Restricted by iOS", capabilities: ContainerBridge.capabilities.filter { $0.status == .restricted })
+        ]
+    }
+}
+
+struct ContainerBridgeView: View {
     var body: some View {
         List {
             Section {
@@ -132,9 +140,9 @@ struct ContainerBridgeView: View {
                 }
             }
 
-            ForEach(groups, id: \.0) { title, capabilities in
-                Section(title) {
-                    ForEach(capabilities) { capability in
+            ForEach(ContainerBridgeSection.all) { group in
+                Section(group.title) {
+                    ForEach(group.capabilities) { capability in
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .firstTextBaseline) {
                                 Text(capability.title)
