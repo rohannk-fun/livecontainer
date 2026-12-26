@@ -28,14 +28,14 @@ Out of scope: identity/device-fingerprint spoofing, referral/reward farming, eli
 - [x] Added ContainerLab scope/engineering notes.
 - [x] Added compact project handoff file.
 - [x] Added a lightweight scope/project validation workflow.
-- [ ] Implement a read-only diagnostics screen and integrate it into the SwiftUI app.
-- [ ] Add synthetic-data storage/Keychain isolation tests.
+- [x] Add a read-only ContainerLab diagnostics screen to Settings with runtime metadata and synthetic UserDefaults/Keychain round-trip checks.
+- [ ] Expand diagnostics into cross-container isolation tests; current checks only verify safe synthetic-data round trips.
 - [ ] Run Xcode archive/IPA workflow and inspect results.
 - [ ] Test installation using a supported signing/sideloading route.
 
 ## Build notes
 
-The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. No successful build has been verified yet.
+The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. The lightweight ContainerLab validation workflow passed. The SwiftUI diagnostics change has been pushed, but its Xcode archive/build has not yet been verified.
 
 ## Context handoff
 
