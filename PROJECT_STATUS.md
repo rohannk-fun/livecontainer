@@ -1,0 +1,39 @@
+# Project status
+
+Last updated: 2026-12-26
+
+## Goal
+
+Build ContainerLab, a safe diagnostics and testing workstream on top of LiveContainer.
+
+## Repository
+
+- Fork: https://github.com/rohannk-fun/livecontainer
+- Upstream: https://github.com/LiveContainer/LiveContainer
+- Working branch: `containerlab/bootstrap`
+- Base: `main`
+- License: AGPL-3.0
+
+## Scope guardrails
+
+Allowed: read-only runtime diagnostics; synthetic local storage/Keychain isolation tests; container metadata and lifecycle tests; compatibility reporting.
+
+Out of scope: identity/device-fingerprint spoofing, referral/reward farming, eligibility manipulation, anti-fraud evasion, credential extraction, or accessing another app's private data.
+
+## Current state
+
+- [x] Confirmed fork exists and authenticated GitHub connection has push access.
+- [x] Inspected upstream README, project layout, and existing Xcode build workflow.
+- [x] Created bootstrap branch.
+- [ ] Add diagnostics implementation and integrate it into the SwiftUI app.
+- [ ] Add synthetic-data isolation tests.
+- [ ] Run Xcode archive/IPA workflow and inspect results.
+- [ ] Test installation using a supported signing/sideloading route.
+
+## Build notes
+
+The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to an installable, signed app.
+
+## Context handoff
+
+Read this file and `ContainerLab/README.md` first. Keep future updates short: report only the latest commit, current task, blockers, and next action. Avoid reposting repository history or full source files unless debugging requires them.
