@@ -1,0 +1,68 @@
+name: ContainerLab IPA (fallback runner)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - containerlab/bootstrap
+    paths:
+      - "LiveContainerSwiftUI/**"
+      - "LiveContainer.xcodeproj/**"
+      - ".github/workflows/containerlab-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    name: Build unsigned iOS IPA
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "16.4"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project LiveContainer.xcodeproj
+
+      - name: Archive
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project LiveContainer.xcodeproj \
+            -scheme LiveContainer \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/LiveContainer.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/LiveContainer.xcarchive/Products/Applications/LiveContainer.app"
+          test -d "$APP"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$APP" "$RUNNER_TEMP/ipa/Payload/LiveContainer.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/LiveContainer-unsigned.ipa" Payload
+          unzip -l "$GITHUB_WORKSPACE/LiveContainer-unsigned.ipa" | head -40
+          test -s "$GITHUB_WORKSPACE/LiveContainer-unsigned.ipa"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveContainer-unsigned-IPA
+          path: LiveContainer-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
