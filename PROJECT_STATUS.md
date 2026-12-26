@@ -30,15 +30,16 @@ Out of scope: identity/device-fingerprint spoofing, referral/reward farming, eli
 - [x] Added a lightweight scope/project validation workflow.
 - [x] Add a read-only ContainerLab diagnostics screen to Settings with runtime metadata and synthetic UserDefaults/Keychain round-trip checks.
 - [x] Add ContainerBridge phase-one capability registry to Settings, documenting available, partial, and iOS-restricted integrations.
-- [ ] Implement supported host-side adapters (starting with URL/file handoff observability and local notification compatibility diagnostics).
+- [x] Add an in-memory URL/file handoff observer that records only scheme/host and timestamp; paths, queries, fragments, and file contents are excluded.
+- [ ] Add supported local-notification compatibility diagnostics and further host-side adapters.
 - [ ] Expand diagnostics into cross-container isolation tests; current checks only verify safe synthetic-data round trips.
 - [ ] Run Xcode archive/IPA workflow and inspect results.
 - [ ] Test installation using a supported signing/sideloading route.
 
 ## Build notes
 
-The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. The lightweight ContainerLab validation workflow passed. ContainerLab diagnostics and the ContainerBridge capability registry have been pushed. Xcode archive/build verification is still pending; do not describe the IPA as tested or installable.
+The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. The lightweight ContainerLab validation workflow passed. ContainerLab diagnostics, the ContainerBridge capability registry, and the first privacy-safe URL/file handoff observer have been pushed. Xcode archive/build verification is still pending; do not describe the IPA as tested or installable.
 
 ## Context handoff
 
-Read this file and `ContainerLab/README.md` first. ContainerBridge phase 1 is a capability registry, not a working guest API proxy. Keep future updates short: report only the latest commit, current task, blockers, and next action. Avoid reposting repository history or full source files unless debugging requires them.
+Read this file and `ContainerLab/README.md` first. ContainerBridge phase 1 includes a capability registry and a host-side handoff observer; it is not a general guest API proxy. Keep future updates short: report only the latest commit, current task, blockers, and next action. Avoid reposting repository history or full source files unless debugging requires them.
