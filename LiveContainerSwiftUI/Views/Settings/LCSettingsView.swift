@@ -285,12 +285,17 @@ struct LCSettingsView: View {
 
                 Section {
                     NavigationLink {
+                        ContainerBridgeView()
+                    } label: {
+                        Label("ContainerBridge", systemImage: "point.3.connected.trianglepath.dotted")
+                    }
+                    NavigationLink {
                         ContainerLabDiagnosticsView()
                     } label: {
                         Label("ContainerLab Diagnostics", systemImage: "stethoscope")
                     }
                 } footer: {
-                    Text("Run safe local checks with temporary synthetic data. No existing credentials or app data are accessed.")
+                    Text("ContainerBridge maps host capabilities and iOS restrictions. ContainerLab runs safe local checks with temporary synthetic data.")
                 }
                 
                 Section {
