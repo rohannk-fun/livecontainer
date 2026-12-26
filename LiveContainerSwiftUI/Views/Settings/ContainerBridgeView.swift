@@ -47,7 +47,7 @@ private struct ContainerBridgeCapability: Identifiable {
     let status: ContainerBridgeStatus
 }
 
-private enum ContainerBridge {
+private enum ContainerBridgeCatalog {
     static let capabilities: [ContainerBridgeCapability] = [
         .init(
             id: "url-file",
@@ -113,7 +113,7 @@ private struct ContainerBridgeSection: Identifiable {
 
     static var all: [ContainerBridgeSection] {
         [
-            .init(title: "Available through LiveContainer", capabilities: ContainerBridge.capabilities.filter { $0.status == .available }),
+            .init(title: "Available through LiveContainer", capabilities: ContainerBridgeCatalog.capabilities.filter { $0.status == .available }),
             .init(title: "Partially supported", capabilities: ContainerBridge.capabilities.filter { $0.status == .partial }),
             .init(title: "Restricted by iOS", capabilities: ContainerBridge.capabilities.filter { $0.status == .restricted })
         ]
@@ -121,6 +121,8 @@ private struct ContainerBridgeSection: Identifiable {
 }
 
 struct ContainerBridgeView: View {
+    @ObservedObject private var bridge = ContainerBridge.shared
+
     var body: some View {
         List {
             Section {
@@ -161,6 +163,30 @@ struct ContainerBridgeView: View {
                         .padding(.vertical, 3)
                     }
                 }
+            }
+
+            Section {
+                if bridge.recentHandoffs.isEmpty {
+                    Text("No URL or file handoffs recorded in this session.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(bridge.recentHandoffs) { handoff in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(handoff.summary)
+                                .font(.subheadline.weight(.medium))
+                            Text(handoff.receivedAt.formatted(date: .omitted, time: .standard))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Button("Clear session history", role: .destructive) {
+                        bridge.clearHandoffHistory()
+                    }
+                }
+            } header: {
+                Text("Recent host handoffs")
+            } footer: {
+                Text("Only the URL scheme and host are retained in memory. Paths, query parameters, fragments, and file contents are never recorded.")
             }
 
             Section {
