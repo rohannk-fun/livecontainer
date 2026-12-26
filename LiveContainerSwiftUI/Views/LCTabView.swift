@@ -142,6 +142,9 @@ struct LCTabView: View {
             
         } while(false)
 
+        Task { @MainActor in
+            ContainerBridge.shared.recordIncomingURL(url)
+        }
         sharedModel.deepLink = url
     }
     
