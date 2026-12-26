@@ -282,6 +282,16 @@ struct LCSettingsView: View {
                         Text("lc.settings.dataManagement".loc)
                     }
                 }
+
+                Section {
+                    NavigationLink {
+                        ContainerLabDiagnosticsView()
+                    } label: {
+                        Label("ContainerLab Diagnostics", systemImage: "stethoscope")
+                    }
+                } footer: {
+                    Text("Run safe local checks with temporary synthetic data. No existing credentials or app data are accessed.")
+                }
                 
                 Section {
                     HStack {
