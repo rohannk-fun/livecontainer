@@ -1,0 +1,32 @@
+name: ContainerLab validation
+
+on:
+  push:
+    branches:
+      - "containerlab/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-scope-and-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify project and scope documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f LiveContainer.xcodeproj/project.pbxproj
+          test -f ContainerLab/README.md
+          test -f PROJECT_STATUS.md
+          grep -q "Explicit non-goals" ContainerLab/README.md
+          grep -q "AGPL-3.0" ContainerLab/README.md
+          grep -q "containerlab/bootstrap" PROJECT_STATUS.md
+          echo "ContainerLab scope and repository structure checks passed."
