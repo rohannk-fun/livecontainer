@@ -114,8 +114,8 @@ private struct ContainerBridgeSection: Identifiable {
     static var all: [ContainerBridgeSection] {
         [
             .init(title: "Available through LiveContainer", capabilities: ContainerBridgeCatalog.capabilities.filter { $0.status == .available }),
-            .init(title: "Partially supported", capabilities: ContainerBridge.capabilities.filter { $0.status == .partial }),
-            .init(title: "Restricted by iOS", capabilities: ContainerBridge.capabilities.filter { $0.status == .restricted })
+            .init(title: "Partially supported", capabilities: ContainerBridgeCatalog.capabilities.filter { $0.status == .partial }),
+            .init(title: "Restricted by iOS", capabilities: ContainerBridgeCatalog.capabilities.filter { $0.status == .restricted })
         ]
     }
 }
