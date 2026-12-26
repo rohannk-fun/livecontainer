@@ -23,16 +23,19 @@ Out of scope: identity/device-fingerprint spoofing, referral/reward farming, eli
 ## Current state
 
 - [x] Confirmed fork exists and authenticated GitHub connection has push access.
-- [x] Inspected upstream README, project layout, and existing Xcode build workflow.
-- [x] Created bootstrap branch.
-- [ ] Add diagnostics implementation and integrate it into the SwiftUI app.
-- [ ] Add synthetic-data isolation tests.
+- [x] Inspected upstream README, SwiftUI tab structure, Xcode project, and existing archive/IPA workflow.
+- [x] Created `containerlab/bootstrap`.
+- [x] Added ContainerLab scope/engineering notes.
+- [x] Added compact project handoff file.
+- [x] Added a lightweight scope/project validation workflow.
+- [ ] Implement a read-only diagnostics screen and integrate it into the SwiftUI app.
+- [ ] Add synthetic-data storage/Keychain isolation tests.
 - [ ] Run Xcode archive/IPA workflow and inspect results.
 - [ ] Test installation using a supported signing/sideloading route.
 
 ## Build notes
 
-The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to an installable, signed app.
+The repo already has `.github/workflows/build.yml`, which archives the `LiveContainer` scheme and creates IPA artifacts. Do not add a duplicate archive workflow without a concrete reason. An IPA artifact is not equivalent to a signed, installable app. No successful build has been verified yet.
 
 ## Context handoff
 
